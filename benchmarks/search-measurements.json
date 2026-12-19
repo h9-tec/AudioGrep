@@ -1,0 +1,463 @@
+{
+  "confirmation-ann": {
+    "profile": "confirmation",
+    "baseline": "confirmation.json",
+    "model": "cohere-v2-nano:d99838e261282b5198596c33d7a106ca66230ff0:layer18:4f42743fa5429b4c:v1",
+    "device": "NVIDIA GeForce RTX 5080 Laptop GPU",
+    "baseline_device": "NVIDIA GeForce RTX 5080 Laptop GPU",
+    "labels_sha256": "3b37af65a16583b88492d793e941319207c6c680f9702008e92ee1fd9cccf9ca",
+    "manually_verified": false,
+    "duration_h": 10.005068107638888,
+    "index": {
+      "lists": 4096,
+      "probes": 16,
+      "frames": 407869,
+      "build_and_save_s": 3.975
+    },
+    "timing_ms": {
+      "audio": {
+        "p50": 20.56,
+        "p95": 25.95
+      },
+      "audio_match": {
+        "p50": 5.63,
+        "p95": 8.95
+      },
+      "spoken_hybrid": {
+        "p50": 42.07,
+        "p95": 74.89
+      },
+      "spoken_hybrid_match": {
+        "p50": 8.99,
+        "p95": 40.48
+      },
+      "lookup": {
+        "p50": 3.43,
+        "p95": 4.37
+      }
+    },
+    "comparison": {
+      "audio": {
+        "exact": {
+          "queries": 76,
+          "absent_queries": 16,
+          "false_absent": 4,
+          "positives": 195,
+          "true_positives": 95,
+          "false_positives": 67,
+          "precision": 0.5864197530864198,
+          "recall": 0.48717948717948717,
+          "mean_average_precision": 0.4791402116402116,
+          "false_alarms_per_query_hour": 0.08811323799938292,
+          "transcript_misses": 2,
+          "recovered": 1,
+          "recovered_fraction": 0.5,
+          "median_boundary_error_ms": 80.0,
+          "median_query_ms": 153.87
+        },
+        "ann": {
+          "queries": 76,
+          "absent_queries": 16,
+          "false_absent": 4,
+          "positives": 195,
+          "true_positives": 95,
+          "false_positives": 67,
+          "precision": 0.5864197530864198,
+          "recall": 0.48717948717948717,
+          "mean_average_precision": 0.4791402116402116,
+          "false_alarms_per_query_hour": 0.08811323799938292,
+          "transcript_misses": 2,
+          "recovered": 1,
+          "recovered_fraction": 0.5,
+          "median_boundary_error_ms": 80.0,
+          "median_query_ms": 20.56
+        }
+      },
+      "spoken_hybrid": {
+        "exact": {
+          "queries": 76,
+          "absent_queries": 16,
+          "false_absent": 0,
+          "positives": 195,
+          "true_positives": 166,
+          "false_positives": 27,
+          "precision": 0.8601036269430051,
+          "recall": 0.8512820512820513,
+          "mean_average_precision": 0.8308881673881674,
+          "false_alarms_per_query_hour": 0.035508319790796106,
+          "transcript_misses": 2,
+          "recovered": 0,
+          "recovered_fraction": 0.0,
+          "median_boundary_error_ms": 0.0,
+          "median_query_ms": 172.75
+        },
+        "ann": {
+          "queries": 76,
+          "absent_queries": 16,
+          "false_absent": 0,
+          "positives": 195,
+          "true_positives": 167,
+          "false_positives": 26,
+          "precision": 0.8652849740932642,
+          "recall": 0.8564102564102564,
+          "mean_average_precision": 0.8397889610389611,
+          "false_alarms_per_query_hour": 0.03419319683558143,
+          "transcript_misses": 2,
+          "recovered": 1,
+          "recovered_fraction": 0.5,
+          "median_boundary_error_ms": 0.0,
+          "median_query_ms": 42.07
+        }
+      }
+    }
+  },
+  "full-ann": {
+    "profile": "full",
+    "baseline": "full-final.json",
+    "model": "cohere-v2-nano:d99838e261282b5198596c33d7a106ca66230ff0:layer18:4f42743fa5429b4c:v1",
+    "device": "NVIDIA GeForce RTX 5080 Laptop GPU",
+    "baseline_device": "NVIDIA GeForce RTX 5080 Laptop GPU",
+    "labels_sha256": "410987c4b51fbdc9f164f252527cda68369d0292f6508edb7b1d97b2f201f3bc",
+    "manually_verified": false,
+    "duration_h": 10.005068107638888,
+    "index": {
+      "lists": 4096,
+      "probes": 16,
+      "frames": 407869,
+      "build_and_save_s": 3.975
+    },
+    "timing_ms": {
+      "audio": {
+        "p50": 21.23,
+        "p95": 27.98
+      },
+      "audio_match": {
+        "p50": 6.27,
+        "p95": 11.48
+      },
+      "spoken_hybrid": {
+        "p50": 47.65,
+        "p95": 91.9
+      },
+      "spoken_hybrid_match": {
+        "p50": 10.88,
+        "p95": 50.06
+      },
+      "lookup": {
+        "p50": 3.94,
+        "p95": 5.79
+      }
+    },
+    "comparison": {
+      "audio": {
+        "exact": {
+          "queries": 76,
+          "absent_queries": 16,
+          "false_absent": 5,
+          "positives": 200,
+          "true_positives": 99,
+          "false_positives": 150,
+          "precision": 0.39759036144578314,
+          "recall": 0.495,
+          "mean_average_precision": 0.5412129944570421,
+          "false_alarms_per_query_hour": 0.19726844328220056,
+          "transcript_misses": 4,
+          "recovered": 0,
+          "recovered_fraction": 0.0,
+          "median_boundary_error_ms": 80.0,
+          "median_query_ms": 220.53
+        },
+        "ann": {
+          "queries": 76,
+          "absent_queries": 16,
+          "false_absent": 5,
+          "positives": 200,
+          "true_positives": 99,
+          "false_positives": 150,
+          "precision": 0.39759036144578314,
+          "recall": 0.495,
+          "mean_average_precision": 0.5412129944570421,
+          "false_alarms_per_query_hour": 0.19726844328220056,
+          "transcript_misses": 4,
+          "recovered": 0,
+          "recovered_fraction": 0.0,
+          "median_boundary_error_ms": 80.0,
+          "median_query_ms": 21.23
+        }
+      },
+      "spoken_hybrid": {
+        "exact": {
+          "queries": 76,
+          "absent_queries": 16,
+          "false_absent": 1,
+          "positives": 200,
+          "true_positives": 156,
+          "false_positives": 33,
+          "precision": 0.8253968253968254,
+          "recall": 0.78,
+          "mean_average_precision": 0.7418820861678005,
+          "false_alarms_per_query_hour": 0.043399057522084124,
+          "transcript_misses": 4,
+          "recovered": 0,
+          "recovered_fraction": 0.0,
+          "median_boundary_error_ms": 0.0,
+          "median_query_ms": 250.63
+        },
+        "ann": {
+          "queries": 76,
+          "absent_queries": 16,
+          "false_absent": 1,
+          "positives": 200,
+          "true_positives": 156,
+          "false_positives": 33,
+          "precision": 0.8253968253968254,
+          "recall": 0.78,
+          "mean_average_precision": 0.7418820861678005,
+          "false_alarms_per_query_hour": 0.043399057522084124,
+          "transcript_misses": 4,
+          "recovered": 0,
+          "recovered_fraction": 0.0,
+          "median_boundary_error_ms": 0.0,
+          "median_query_ms": 47.65
+        }
+      }
+    }
+  },
+  "gate-recall": {
+    "profile": "confirmation",
+    "model": "cohere-v2-nano:d99838e261282b5198596c33d7a106ca66230ff0:layer18:4f42743fa5429b4c:v1",
+    "device": "cuda",
+    "labels_sha256": "3b37af65a16583b88492d793e941319207c6c680f9702008e92ee1fd9cccf9ca",
+    "manually_verified": false,
+    "weights_sha256": "341bdd702a69a528e035c64f260cb5ff39e2b411b8ab6b3bd1c6b4461a3483c1",
+    "duration_h": 10.005068107638888,
+    "windows_per_probe": 1308,
+    "threshold": 0.36,
+    "criterion": "Kept window owning each labeled midpoint after the production overlap crop.",
+    "summary": {
+      "windows": 99408,
+      "retained": 40127,
+      "skipped": 59281,
+      "long_probe_bypasses": 2616,
+      "short_tail_bypasses": 0,
+      "positives": 195,
+      "missed": 0,
+      "queries": 76,
+      "long_probes": 2,
+      "absent_probes": 16,
+      "eligible_windows": 96792,
+      "skip_fraction": 0.596340334781909,
+      "eligible_skip_fraction": 0.6124576411273659,
+      "bypassed_positives": 2,
+      "midpoint_retention": 1.0,
+      "covering_windows": 215,
+      "kept_covering_windows": 215,
+      "no_covering_window_kept": 0
+    },
+    "by_language": {
+      "ar_eg": {
+        "windows": 49704,
+        "retained": 19268,
+        "skipped": 30436,
+        "long_probe_bypasses": 1308,
+        "short_tail_bypasses": 0,
+        "positives": 104,
+        "missed": 0,
+        "queries": 38,
+        "long_probes": 1,
+        "absent_probes": 8,
+        "eligible_windows": 48396,
+        "skip_fraction": 0.612345082890713,
+        "eligible_skip_fraction": 0.6288949499958675,
+        "bypassed_positives": 2,
+        "midpoint_retention": 1.0,
+        "covering_windows": 114,
+        "kept_covering_windows": 114,
+        "no_covering_window_kept": 0
+      },
+      "en_us": {
+        "windows": 49704,
+        "retained": 20859,
+        "skipped": 28845,
+        "long_probe_bypasses": 1308,
+        "short_tail_bypasses": 0,
+        "positives": 91,
+        "missed": 0,
+        "queries": 38,
+        "long_probes": 1,
+        "absent_probes": 8,
+        "eligible_windows": 48396,
+        "skip_fraction": 0.5803355866731048,
+        "eligible_skip_fraction": 0.5960203322588644,
+        "bypassed_positives": 0,
+        "midpoint_retention": 1.0,
+        "covering_windows": 101,
+        "kept_covering_windows": 101,
+        "no_covering_window_kept": 0
+      }
+    }
+  },
+  "cascade-full": {
+    "profile": "full",
+    "device": "cuda",
+    "query": "الاستوائية",
+    "model": "cohere-v2-nano:d99838e261282b5198596c33d7a106ca66230ff0:layer18:4f42743fa5429b4c:v1",
+    "occurrences": 3,
+    "verified": false,
+    "threshold": 0.36,
+    "full_depth": {
+      "total_s": 26.072,
+      "first_correct_ms": 260.19,
+      "returned": 3,
+      "matched": 2,
+      "windows": null,
+      "verified": null
+    },
+    "cascade": {
+      "total_s": 24.44,
+      "first_correct_ms": 239.28,
+      "returned": 3,
+      "matched": 2,
+      "windows": 1308,
+      "verified": 570
+    }
+  },
+  "first-match-audio-preload": {
+    "mode": "audio",
+    "model": "cohere-v2-nano:d99838e261282b5198596c33d7a106ca66230ff0:layer18:4f42743fa5429b4c:v1",
+    "device": "cuda",
+    "cold_library": true,
+    "preload_requested": true,
+    "clock_origin": "Immediately before POST /api/library/import in TestClient",
+    "poll_s": 0.05,
+    "audio_s": 36018.2451875,
+    "recordings": 60,
+    "requested_complete": false,
+    "query": "الاستوائية",
+    "selection": "Earliest Arabic reference ordered by recording basename, start time, then term",
+    "first_reference": {
+      "file": "ar_eg_0000.wav",
+      "start": 47.98,
+      "end": 48.73,
+      "verified": false
+    },
+    "manually_verified": false,
+    "correctness": "Same file and temporal IoU >= 0.30 with any labeled occurrence",
+    "labels_sha256": "410987c4b51fbdc9f164f252527cda68369d0292f6508edb7b1d97b2f201f3bc",
+    "first_result_s": 0.3405,
+    "first_correct_s": 0.3405,
+    "full_import_s": null,
+    "search_submitted_s": 0.0045,
+    "live": true,
+    "stop_reason": "correct_hit",
+    "files_completed": 0,
+    "stopped_s": 0.3405,
+    "scanned_files": 0,
+    "returned_hits": 1,
+    "correct_hits": 1,
+    "labeled_occurrences": 3
+  },
+  "first-match-text-preload": {
+    "mode": "text",
+    "model": "cohere-v2-nano:d99838e261282b5198596c33d7a106ca66230ff0:layer18:4f42743fa5429b4c:v1",
+    "device": "cuda",
+    "cold_library": true,
+    "preload_requested": true,
+    "clock_origin": "Immediately before POST /api/library/import in TestClient",
+    "poll_s": 0.05,
+    "audio_s": 36018.2451875,
+    "recordings": 60,
+    "requested_complete": false,
+    "query": "الاستوائية",
+    "selection": "Earliest Arabic reference ordered by recording basename, start time, then term",
+    "first_reference": {
+      "file": "ar_eg_0000.wav",
+      "start": 47.98,
+      "end": 48.73,
+      "verified": false
+    },
+    "manually_verified": false,
+    "correctness": "Same file and temporal IoU >= 0.30 with any labeled occurrence",
+    "labels_sha256": "410987c4b51fbdc9f164f252527cda68369d0292f6508edb7b1d97b2f201f3bc",
+    "first_result_s": 0.9823,
+    "first_correct_s": 0.9823,
+    "full_import_s": null,
+    "search_submitted_s": 0.0045,
+    "live": true,
+    "stop_reason": "correct_hit",
+    "files_completed": 0,
+    "stopped_s": 0.9823,
+    "scanned_files": null,
+    "returned_hits": 1,
+    "correct_hits": 1,
+    "labeled_occurrences": 3
+  },
+  "ann-scale-2000h": {
+    "hours": 2000,
+    "frames": 90000000,
+    "seed": 314159,
+    "model": "cohere-v2-nano:d99838e261282b5198596c33d7a106ca66230ff0:layer18:4f42743fa5429b4c:v1",
+    "query_device": "cuda",
+    "assignment": "NVIDIA GeForce RTX 5080 Laptop GPU",
+    "search": "CPU FAISS IVF + candidate voting + DTW. No transcript or decoding.",
+    "threads": 4,
+    "labels_sha256": "410987c4b51fbdc9f164f252527cda68369d0292f6508edb7b1d97b2f201f3bc",
+    "background": "Independent seeded uniform coordinates normalized to L2 256, rounded to INT8.",
+    "targets": "First positive terms per language. Active frames of first labeled span plus 16 frames on each side copied into the last hour. Independent FLEURS probes.",
+    "scoring": "Same file, temporal IoU >= 0.30. Top 20, min score 0.59. Provisional reference timing. Synthetic distractors do not estimate real-speech accuracy.",
+    "timing": "Two warmups per pass. Single requests, clock stops before scoring. lookup_ms uses precomputed embeddings. pcm_to_hits_ms includes support for one mono 16 kHz PCM example, excluding file reads and HTTP.",
+    "real_full_frame_scan": {
+      "queries": 24,
+      "p50_ms": 141.149,
+      "p95_ms": 161.646,
+      "max_ms": 171.131,
+      "targets": 88,
+      "matched": 41,
+      "returned": 79,
+      "top1_queries": 17,
+      "recall_at_20": 0.4659090909090909,
+      "precision_at_20": 0.5189873417721519
+    },
+    "real_full_hours": 10.005600000000001,
+    "train_s": 4.418,
+    "build_s_including_training_and_background": 31.033,
+    "archive_bytes": 5760000000,
+    "index_entries": 90000000,
+    "index_payload_bytes": 6480000000,
+    "lists": 4096,
+    "probes": 16,
+    "exact_control_top1": true,
+    "lookup_ms": {
+      "queries": 24,
+      "p50_ms": 15.234,
+      "p95_ms": 24.253,
+      "max_ms": 30.562,
+      "targets": 24,
+      "matched": 15,
+      "returned": 15,
+      "top1_queries": 15,
+      "recall_at_20": 0.625,
+      "precision_at_20": 1.0
+    },
+    "frame_neighbors_ms": {
+      "queries": 24,
+      "p50_ms": 11.691,
+      "p95_ms": 19.073,
+      "max_ms": 23.443,
+      "queries_with_any_target_frame": 22
+    },
+    "pcm_to_hits_ms": {
+      "queries": 24,
+      "p50_ms": 28.554,
+      "p95_ms": 39.266,
+      "max_ms": 45.395,
+      "targets": 24,
+      "matched": 15,
+      "returned": 15,
+      "top1_queries": 15,
+      "recall_at_20": 0.625,
+      "precision_at_20": 1.0
+    },
+    "peak_rss_kib_linux": 16943780
+  }
+}

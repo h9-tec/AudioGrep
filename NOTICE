@@ -1,0 +1,23 @@
+AudioGrep Studio
+
+Original project code is distributed under the Apache License, Version 2.0.
+See LICENSE for the full text.
+
+The seven demo recordings and the two learned projections (nano-layer18.npz
+and exit8.npz) are derived from Google FLEURS, by Alexis Conneau and
+colleagues. These assets are distributed under CC BY 4.0. Audio was
+converted, excerpted or concatenated. The PCA and early-exit projections
+were fitted to intermediate encoder states from 100 training recordings.
+Detailed sources and modifications are in examples/README.md and
+docs/model-architecture.md.
+
+https://huggingface.co/datasets/google/fleurs/tree/70bb2e84b976b7e960aa89f1c648e09c59f894dd
+https://arxiv.org/abs/2205.12446
+https://creativecommons.org/licenses/by/4.0/
+
+Cohere Transcribe 2 Nano is a separate upstream checkpoint by CohereLabs.
+The model is downloaded independently and is excluded from distributions.
+https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano
+
+The built web app includes third-party libraries and fonts. Their notices
+are included in the bundled static/THIRD-PARTY-NOTICES.txt file.

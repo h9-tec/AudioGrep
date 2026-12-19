@@ -1,0 +1,27 @@
+#!/bin/sh
+# Launch from a source checkout. Keep the user's current directory untouched.
+set -eu
+cd "$(dirname "$0")"
+for program in ffmpeg ffprobe; do
+    if ! command -v "$program" >/dev/null 2>&1; then
+        echo "Install FFmpeg (including ffprobe) before starting AudioGrep." >&2
+        exit 1
+    fi
+done
+
+if [ ! -f web/dist/index.html ]; then
+    npm --prefix web ci --ignore-scripts --no-audit --no-fund
+    npm --prefix web run build
+fi
+
+if [ -x .venv-cuda/bin/audiogrep-studio ] && nvidia-smi -L >/dev/null 2>&1; then
+    bin=.venv-cuda/bin
+else
+    if [ ! -x .venv/bin/audiogrep-studio ]; then
+        uv sync --frozen
+    fi
+    bin=.venv/bin
+fi
+export OPENBLAS_NUM_THREADS=1
+export OMP_NUM_THREADS="${OMP_NUM_THREADS:-4}"
+exec "$bin/audiogrep-studio" serve "$@"

@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.flac binary
+*.npz binary
+*.woff2 binary
+*.png binary
+*.jpg binary
+uv.lock linguist-generated=true
+web/package-lock.json linguist-generated=true
+benchmarks/measurements.json linguist-generated=true
+benchmarks/search-measurements.json linguist-generated=true

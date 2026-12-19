@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src 'self' file:; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>AudioGrep · Reference review</title>
+<style>
+body { color:#18313e; background:#eff4f7; font:17px/1.5 system-ui,sans-serif; max-width:720px; margin:7vh auto; padding:0 20px; }
+h1 { font-weight:500; font-size:2.6rem; margin:12px 0; }
+header,nav,.row { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+header,nav { justify-content:space-between; }
+section { margin:24px 0; padding:24px; background:white; border:1px solid #d4dce4; border-radius:12px; }
+audio { width:100%; margin:16px 0; }
+button,input { font:inherit; color:inherit; padding:7px 12px; border-radius:6px; background:white; border:1px solid #8799a4; }
+input { width:8rem; }
+button { cursor:pointer; }
+button:disabled { opacity:.4; cursor:default; }
+button.primary { color:white; background:#0a5977; border-color:#0a5977; }
+p,small { color:#476273; }
+#file { overflow-wrap:anywhere; }
+</style>
+<header><strong>AudioGrep · Reference review</strong><span id="progress"></span></header>
+<section>
+<small id="kind"></small>
+<h1><bdi id="term"></bdi></h1>
+<small id="file"></small>
+<audio id="player" controls preload="metadata"></audio>
+<div class="row">
+<label>In (s) <input id="from" type="number" step=".01" min="0"></label>
+<label>Out (s) <input id="to" type="number" step=".01" min="0"></label>
+</div>
+<p>Adjust to the word boundaries. Verify only after listening to the clip and its context.</p>
+<div class="row">
+<button id="clip">Play word</button>
+<button id="context">Play with context</button>
+<button id="verify" class="primary">Verify and advance</button>
+</div>
+</section>
+<nav>
+<button id="prev">Previous</button><button id="next">Next</button>
+<button id="save">Download labels</button>
+</nav>
+<p>Save your work before closing. Replace this folder’s <code>labels.json</code> with the downloaded file and regenerate this sheet to resume.</p>
+<script>
+const labels = __LABELS__;
+const records = labels.flatMap(q => [q.probe,...q.truth].map((span,i) => ({
+    term:q.term, span, src:i ? "media/"+span.file : span.file,
+    kind:q.language+" · "+(i ? "Archive occurrence "+i : q.truth.length ? "Query" : "Query absent from archive")
+})));
+const el = id => document.getElementById(id);
+const player = el('player');
+let stopAt = Infinity;
+let index = Math.max(0,records.findIndex(r=>!r.span.verified));
+function show() {
+    player.pause();
+    stopAt = Infinity;
+    const r = records[index];
+    el("term").textContent = r.term;
+    el("kind").textContent = r.kind + (r.span.verified ? " · Verified" : " · Pending");
+    el("file").textContent = r.src;
+    el("progress").textContent = (index+1)+" of "+records.length+" · "+records.filter(r=>r.span.verified).length+" verified";
+    el("from").value = r.span.start ?? "";
+    el("to").value = r.span.end ?? "";
+    el("verify").textContent = index+1===records.length ? "Verify" : "Verify and advance";
+    el("prev").disabled = index===0;
+    el("next").disabled = index===records.length-1;
+    player.src = r.src.split("/").map(encodeURIComponent).join("/");
+}
+function update() {
+    const a = el("from").valueAsNumber, b = el("to").valueAsNumber;
+    if (!(a>=0 && b>a && (!Number.isFinite(player.duration) || b<=player.duration+.001))) {
+        alert("Enter a valid start and end within the recording.");
+        return false;
+    }
+    const s = records[index].span;
+    if (s.start!==a || s.end!==b) Object.assign(s,{start:a,end:b,verified:false});
+    return true;
+}
+function play(buffer) {
+    if (!update()) return;
+    const s = records[index].span;
+    player.currentTime = Math.max(0,s.start-buffer);
+    stopAt=s.end+buffer;
+    player.play().catch(()=>alert("Keep the review file next to its media and sources folders."));
+}
+function cutoff() {
+    if (player.currentTime>=stopAt) { player.pause(); stopAt=Infinity; }
+    if (!player.paused) requestAnimationFrame(cutoff);
+}
+player.onplay = cutoff;
+el("clip").onclick = ()=>play(0);
+el("context").onclick = ()=>play(1);
+el("verify").onclick = ()=>{if(update()) {records[index].span.verified=true; index=Math.min(index+1,records.length-1); show();}};
+el("next").onclick = ()=>{if(update()){index++;show();}};
+el("prev").onclick = ()=>{if(update()){index--;show();}};
+el("save").onclick = ()=>{
+    if(!update()) return;
+    const link=document.createElement("a");
+    link.href=URL.createObjectURL(new Blob([JSON.stringify(labels,null,2)+"\n"],{type:"application/json"}));
+    link.download="labels.json"; link.click(); setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+};
+show();
+</script>
+</html>

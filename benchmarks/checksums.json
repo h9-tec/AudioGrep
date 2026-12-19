@@ -1,0 +1,14 @@
+{
+  "ar_eg/audio/dev.tar.gz": "22271b3500c0e952aedbf0a6d7d3b959a91e1f02612293dce761fe5c87b66117",
+  "ar_eg/audio/test.tar.gz": "787dc348725c0924ff58c8e379d4ef41a7e488dc2ab2990a0eba4a063856edb1",
+  "ar_eg/audio/train.tar.gz": "b19fa9435c0d7587bf0ede7c9da134567b2eb55a06e2e7523547f0a6fcb3eef7",
+  "ar_eg/dev.tsv": "3c9ea61dfd884a47e03ee33c4ef601bed0a1142ce7e5b279cccd0cf321792913",
+  "ar_eg/test.tsv": "af9b9aa3f99c39f90e7f8417f10f2f45a7f783441c6a27abfc2c1bededed4af1",
+  "ar_eg/train.tsv": "416fbb37f2d4226b5e1e393dafa12920c5ea596cada371d115e3a1c13b9b8c8b",
+  "en_us/audio/dev.tar.gz": "2658fda72f199e12676ecac9415094667a4e14e149b146e568ea00b2a2f0954c",
+  "en_us/audio/test.tar.gz": "d9c2e37b41aacd41bc283554a0a82b5476b36887049774ecb2819dcaaa55a356",
+  "en_us/audio/train.tar.gz": "5f4491948c2bd29ac00f4b8afae2378f0a1dcdde4041b5cd284a80dff01fa9f5",
+  "en_us/dev.tsv": "9d57ee7e91e9d4c92edb39f6bbea668ef8dc2a3ff96eb510d5580b2ad05d17ec",
+  "en_us/test.tsv": "74c046239374deeb60fa63f258f907388093a32bcaa3140965f70ef05c79f7ca",
+  "en_us/train.tsv": "3ccfc83672cc03a835143e325abb38b4163e3a21725bc1a7d1165bc309b95852"
+}
