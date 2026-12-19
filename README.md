@@ -10,7 +10,7 @@
 ![Platform](https://img.shields.io/badge/platform-Linux-lightgrey.svg)
 ![Runs locally](https://img.shields.io/badge/runs-100%25%20local-success.svg)
 
-[Quick start](#quick-start) · [Features](#features) · [Accuracy](#accuracy) · [How it works](#how-it-works) · [Documentation](#documentation)
+[Quick start](#quick-start) · [Features](#features) · [Architecture](#what-changed-in-the-architecture) · [Measurements](#measurements-and-limits) · [Documentation](#documentation)
 
 <img src="docs/assets/screenshot.png" alt="AudioGrep finding the spoken name Casa Branca in an Arabic recording and selecting the matching clip on the waveform" width="900">
 
@@ -25,6 +25,8 @@
 - **Arabic and English.** Searches ignore diacritics and treat letter variants as the same, including alef forms, ة/ه and ى/ي.
 - **Cut clips in the browser.** Drag the clip edges on the waveform, loop the selection, and export WAV, MP3 or MP4.
 - **Private by design.** Recordings, transcripts and the index stay on your computer, and the server only accepts connections from it. Nothing is uploaded.
+- **Modified speech model.** The frozen Cohere Transcribe 2 Nano backbone gets a learned block-8 projection, a 64-D INT8 retrieval space at block 18, early exit for spoken scans and an optional learned gate (`--cascade`).
+- **Live search during import.** Matches arrive from captions, finished files and partial processing while the archive is still being read.
 - **Command line and HTTP API.** Index, search and scan folders from scripts, with JSON output.
 
 ## Quick start
@@ -42,6 +44,17 @@ Then open <http://127.0.0.1:8766> and click **Casa Branca**. The first run insta
 To search your own media, click **Add folder**. Run `./start` later to reopen your library. Press <kbd>Ctrl</kbd>+<kbd>C</kbd> to stop the server.
 
 GPU setup, containers and troubleshooting are covered in the [operations guide](docs/operations.md).
+
+## Choose a search path
+
+| Goal | How it works | Tradeoff |
+| --- | --- | --- |
+| Find a phrase once | `scan` reads matching SRT/VTT captions or transcribes audio in order. With `--audio` it compares speech features directly. | No library required. Each new scan reads the necessary files again. |
+| Work during import | The browser returns live matches from captions, finished files and partial processing. | Coverage grows over time. Matches can change as the import finishes. |
+| Search a library repeatedly | `index` stores aligned words and acoustic features. `search` combines local text and acoustic evidence. | Fast queries require an initial pass and local storage. |
+| Recover a miss | Try speaking the name, enabling similar spellings, or including weaker acoustic matches. | Broader searches can produce many more false positives. |
+
+**First use and repeat use have different costs.** No search can reliably rule out a phrase in an unseen archive without reading the recordings or usable metadata. A live search can return its first hit before the rest of the archive is processed.
 
 ## Usage
 
@@ -67,55 +80,46 @@ GPU setup, containers and troubleshooting are covered in the [operations guide](
 
 # One-off search without building an index
 .venv/bin/audiogrep-studio scan ~/Recordings 'satellite' --limit 1
+.venv/bin/audiogrep-studio scan ~/Recordings \
+  --audio examples/Queries/Casa-Branca.flac --cascade --limit 1
 ```
 
 Add `--data-dir PATH` before the command to keep separate libraries. The full reference is in the [CLI section of the operations guide](docs/operations.md#cli-reference), and the browser endpoints are in the [HTTP API reference](docs/api.md).
 
-## Accuracy
+## What changed in the architecture
 
-We measured AudioGrep on **2 hours of real Arabic speech** that it had not seen before. The recordings were rebuilt from public corpora: Al Jazeera broadcasts (MGB-2), Saudi TV (SADA), YouTube (MASC) and a mix of dialects (Casablanca). Human transcripts serve as the answer key. A hit is correct when it lands in a segment whose transcript contains the search term.
-
-| Search mode | Precision | Recall | Notes |
-| --- | ---: | ---: | --- |
-| Text, exact (default) | **93%** | **78%** | No hits on 39 of 40 words absent from the recordings |
-| Voice, default | **84%** | **57%** | Spoken by speakers who are not in the archive |
-| Text, "similar spellings" | 23% | 89% | Use only to rescue a miss |
-| Voice, "weaker matches" | 10% | 71% | Use only to rescue a miss |
-
-Results vary by speech type:
-
-| Source | Text (precision / recall) | Voice (precision / recall) |
-| --- | --- | --- |
-| Broadcast news, Modern Standard Arabic | 96 / 85 | 94 / 66 |
-| YouTube, clean | 91 / 92 | 100 / 86 |
-| YouTube, noisy | 95 / 88 | 56 / 50 |
-| Saudi dialect | 95 / 75 | 82 / 52 |
-| Maghrebi and mixed dialects | 94 / 46 | 80 / 24 |
-
-**What this means in practice:** exact text search is reliable for Modern Standard Arabic and works reasonably well on Gulf dialects. Heavily dialectal speech is where most misses happen. Voice search is most useful for names and terms that the transcript spells differently from what you would type. Always listen to a clip before exporting it.
-
-English results on read speech are in the [benchmark report](benchmarks/REPORT.md). Accuracy on spontaneous English and mixed Arabic–English speech has not been measured yet.
-
-## How it works
+AudioGrep keeps the **Cohere Transcribe 2 Nano backbone frozen**. It adds a learned projection at block 8, a compact retrieval representation at block 18 and separate inference paths for import, direct scanning and verification. Blocks are numbered from zero.
 
 ```mermaid
 flowchart LR
-    M["Your media"] --> F["FFmpeg<br/>16 kHz mono"]
-    F --> E["Speech encoder<br/>Cohere Transcribe 2 Nano"]
-    E --> T["Timed transcript"]
-    E --> A["Compact acoustic features<br/>64-D INT8, every 80 ms"]
-    T --> I[("Local index<br/>SQLite FTS5 + FAISS")]
-    A --> I
-    Q["Typed or spoken query"] --> I
-    I --> R["Timestamped matches"]
-    R --> C["Clip export"]
+    A["Recording"] --> B["Nano blocks 0–8"]
+    B -->|Import or regular scan| C["Blocks 9–18"]
+    B -->|Experimental spoken scan| G{"Learned gate"}
+    G -->|Keep| C
+    G -->|Skip| S["Advance timeline"]
+    C --> P["64-D INT8 features"]
+    C -->|Import| D["Blocks 19–23 and decoder"]
+    D --> W["Timed transcript"]
+    P --> R["Search and verify intervals"]
+    W --> R
+    Q["Text or spoken example"] --> R
+    R --> H["Timestamped clips"]
 ```
 
-1. **Indexing.** FFmpeg decodes each file. A single encoder pass produces both word-level timestamps and a compact acoustic fingerprint. One hour of audio takes about 4 MB of index space.
-2. **Text search.** Normalized whole-word and phrase matching runs in SQLite FTS5 and typically returns in milliseconds.
-3. **Voice search.** The spoken example is matched against the acoustic features using FAISS nearest neighbours, time-offset voting and dynamic time warping. Its decoded text is accepted only where the acoustic evidence supports it.
+- **Fast acoustic inference** stops after block 18 for direct spoken matching. It skips the final five blocks, transcript decoding and alignment heads.
+- **Conditional inference** uses a 49,216-parameter head fitted on 100 public speech clips. The optional gate screens short spoken queries at block 8 and continues selected windows from their existing hidden states. Its decisions are specific to the query. Enable it with `--cascade` or **Use early exit for spoken scans** during import.
+- **Arabic verification** compares six versions of a short spoken query with slightly different boundaries. Automatic and Arabic decoder prompts share the encoder outputs. Each proposed interval needs local acoustic evidence. This path uses indexed words and activates by default for short examples in predominantly Arabic libraries.
+- **Retrieval** uses SQLite FTS5 for text, FAISS for frame candidates, time-offset voting and dynamic time warping for final alignment. At two hours of ready media, AudioGrep builds a persistent candidate index.
 
-The speech model runs locally with frozen weights. Details: [system architecture](docs/system-architecture.md) and [model architecture](docs/model-architecture.md).
+[Explore the model layers, tensor shapes and training procedure](docs/model-architecture.md) or [trace import, concurrency, storage and ranking](docs/system-architecture.md).
+
+## Measurements and limits
+
+On a 10-hour Arabic and English FLEURS archive, a warmed NVIDIA RTX 5080 Laptop GPU run measured **42 ms median** and **75 ms p95** for 76 hybrid spoken queries. This includes WAV input and model inference and excludes startup, HTTP and browser work. The experiment predates the short-query Arabic verifier. FLEURS contains read speech and its time labels were aligned by the model under test.
+
+In a separate experiment, the block-8 gate skipped deeper work on **59.6%** of query-window pairs and kept the windows containing all 195 labeled midpoints. A retained window can still fail final matching. The measured speedup for one full raw scan was about 6%.
+
+These measurements do not establish accuracy on noisy conversations or latency on 2,000 hours of unprocessed recordings. Read the [measurement report](benchmarks/REPORT.md) and [evaluation protocol](benchmarks/README.md) before comparing systems. Use a human-labeled archive in the target language and report precision, recall and absent-query errors together.
 
 ## Documentation
 
@@ -140,6 +144,16 @@ make package   # build the UI, wheel and source archive
 ```
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) to get started.
+
+## Future work
+
+AudioGrep currently searches by wording and pronunciation. The following research ideas are outside the current release.
+
+- [ ] **Semantic search.** Find paraphrases across Arabic and English. First, collect independent judgments of which passages answer each query.
+- [ ] **Perceived frustration.** Find turns that listeners describe as sounding frustrated. Collect ratings from multiple listeners, including cases where they disagree.
+- [ ] **Changes in tone.** Find where the same speaker starts sounding frustrated. This requires continuous conversations with speaker labels and timestamps for each change.
+
+The [research roadmap](docs/meaning-and-tone-plan.md) explains which Tahqiq references we can reuse and how we could compare transcript search with a model that searches speech directly.
 
 ## License
 
